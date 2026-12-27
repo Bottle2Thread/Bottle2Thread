@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ee">
+  <title>Bottle2Thread — Waste, reimagined</title>
+  <style>
+    :root{--ink:#18251f;--muted:#64736a;--paper:#f5f4ee;--white:#fffefa;--green:#176b4b;--lime:#d9ee72;--line:#dfe3d9;--orange:#ef8d5b;--shadow:0 20px 60px #17241b12}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5} a{color:inherit;text-decoration:none} button,input{font:inherit} .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.04em;font-size:19px}.brand-mark{width:34px;height:34px;border-radius:11px;background:var(--green);display:grid;place-items:center;color:white;font-size:18px}.navlinks{display:flex;gap:28px;color:var(--muted);font-size:13px;font-weight:650}.navlinks a:hover{color:var(--green)}.nav-cta{border:1px solid var(--ink);padding:10px 15px;border-radius:999px;font-size:13px;font-weight:700}
+    .hero{padding:76px 0 50px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:55px}.eyebrow{display:flex;align-items:center;gap:9px;color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800}.eyebrow:before{content:"";width:24px;height:2px;background:var(--green)}h1{font-size:clamp(46px,6.2vw,76px);line-height:.99;letter-spacing:-.075em;margin:20px 0 22px;max-width:650px}h1 em{font-style:normal;color:var(--green)}.hero-copy{font-size:17px;color:var(--muted);max-width:520px;line-height:1.7}.actions{display:flex;align-items:center;gap:12px;margin-top:28px}.btn{border:0;border-radius:999px;padding:14px 20px;font-weight:750;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:9px}.btn-primary{background:var(--green);color:white}.btn-primary:hover{background:#0f573c}.btn-light{background:transparent;color:var(--ink);border:1px solid var(--line)}.hero-note{font-size:11px;color:var(--muted);margin-top:14px}
+    .visual{min-height:410px;position:relative;display:grid;place-items:center}.orb{position:absolute;width:335px;height:335px;border-radius:50%;background:#e7edcf;right:5%;top:34px}.orbit{position:absolute;width:410px;height:410px;border:1px dashed #b4c28a;border-radius:50%;right:-4%;top:-4px}.bottle{z-index:1;width:140px;height:300px;position:absolute;left:15%;top:55px;transform:rotate(-13deg);filter:drop-shadow(12px 18px 12px #324b301c)}.bottle-cap{height:26px;width:40px;background:#3d8a63;border-radius:9px 9px 3px 3px;margin:auto}.bottle-body{height:258px;width:132px;border-radius:32px 32px 28px 28px;background:linear-gradient(105deg,#6eae82,#d2e9ac 40%,#4c9568);border:3px solid #f3f7dc;position:relative;overflow:hidden}.bottle-body:after{content:"PET";position:absolute;top:92px;left:25px;color:#fff9;font-size:26px;font-weight:900;letter-spacing:.12em;transform:rotate(-8deg)}.bag{z-index:2;position:absolute;right:11%;bottom:33px;width:190px;height:184px;background:#f4a26f;border-radius:22px 22px 32px 32px;transform:rotate(8deg);box-shadow:0 20px 30px #9d5c3224}.bag:before{content:"";position:absolute;width:82px;height:65px;border:10px solid #f4a26f;border-bottom:0;border-radius:55px 55px 0 0;left:44px;top:-53px}.bag:after{content:"B2T";position:absolute;left:57px;top:72px;font-weight:900;color:#703d2a;font-size:25px;letter-spacing:.1em}.stitch{position:absolute;inset:11px;border:1px dashed #99593955;border-radius:13px 13px 23px 23px}.float-card{position:absolute;z-index:3;background:var(--white);padding:12px 15px;border-radius:15px;box-shadow:var(--shadow);font-size:12px;font-weight:750}.float-card small{display:block;color:var(--muted);font-weight:550;font-size:10px}.card-one{top:25px;left:5%}.card-two{bottom:35px;left:4%}.dot{display:inline-block;width:8px;height:8px;background:#8ebf62;border-radius:50%;margin-right:7px}
+    .ticker{background:var(--green);color:white;padding:18px 0}.ticker-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}.ticker strong{font-size:14px}.ticker span{font-size:12px;color:#d5e6da}.ticker-mark{font-size:22px;color:var(--lime)}
+    section{padding:78px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.kicker{color:var(--green);font-size:11px;text-transform:uppercase;letter-spacing:.15em;font-weight:800}.section-head h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.06em;line-height:1.05;margin:10px 0 0}.section-head p{color:var(--muted);max-width:360px;font-size:14px;margin:0}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.step{background:var(--white);padding:22px;border:1px solid var(--line);border-radius:18px;min-height:176px;position:relative}.step-num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e9f0dc;color:var(--green);font-size:12px;font-weight:850}.step h3{font-size:17px;letter-spacing:-.03em;margin:22px 0 7px}.step p{font-size:12px;color:var(--muted);margin:0;line-height:1.55}.step:not(:last-child):after{content:"→";position:absolute;right:-13px;top:34px;z-index:2;background:var(--paper);color:var(--green);font-weight:900;padding:2px}
+    .demo-section{background:#e9eee2}.demo-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.panel{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px;box-shadow:0 10px 35px #20332808}.panel h3{font-size:19px;letter-spacing:-.04em;margin:0 0 6px}.panel-intro{font-size:12px;color:var(--muted);margin:0 0 20px}.label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}.input-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{margin-bottom:14px}.field input{width:100%;border:1px solid var(--line);border-radius:11px;background:#fff;padding:12px 13px;color:var(--ink);outline:none}.field input:focus{border-color:var(--green);box-shadow:0 0 0 3px #176b4b17}.full{width:100%;justify-content:center}.tracker-status{margin-top:16px;padding:14px;border-radius:12px;background:#f2f5ed;color:var(--muted);font-size:12px;min-height:50px}.tracker-status strong{color:var(--ink)}.batch-list{margin-top:15px;display:grid;gap:8px}.batch-row{padding:11px 12px;border:1px solid var(--line);border-radius:11px;display:flex;justify-content:space-between;font-size:11px}.batch-row strong{font-size:12px}.product-card{background:#f4a26f;border-radius:18px;padding:22px;min-height:214px;position:relative;overflow:hidden}.product-card:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #794b3235;border-radius:50%;right:-40px;top:-50px}.product-top{display:flex;justify-content:space-between;align-items:center}.pill{background:#fff9;padding:6px 9px;border-radius:99px;text-transform:uppercase;font-size:9px;font-weight:850;letter-spacing:.1em}.bag-mini{margin:18px auto 0;width:115px;height:98px;background:#f8ead0;border-radius:12px 12px 21px 21px;position:relative;box-shadow:0 12px 20px #80492320}.bag-mini:before{content:"";position:absolute;width:44px;height:31px;border:6px solid #f8ead0;border-bottom:0;border-radius:30px 30px 0 0;top:-27px;left:29px}.bag-mini:after{content:"B2T";position:absolute;top:39px;left:36px;font-size:15px;font-weight:900;color:#275c40;letter-spacing:.08em}.product-details{display:flex;justify-content:space-between;align-items:end;margin-top:16px}.product-details h4{font-size:16px;margin:0}.product-details p{font-size:10px;margin:3px 0 0;color:#704a35}.status-tag{background:#fff9;padding:7px 9px;border-radius:9px;font-size:9px;font-weight:800}
+    .proof-note{margin-top:16px;padding:13px 14px;border:1px solid #e2e6db;border-radius:12px;font-size:11px;color:var(--muted);line-height:1.55}.proof-note strong{color:var(--ink)}.footer{padding:24px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:11px}.footer strong{color:var(--ink)}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#1b2c22;color:white;border-radius:12px;padding:12px 16px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:55px;gap:15px}.visual{min-height:360px}.orb{width:280px;height:280px;right:8%;top:30px}.orbit{width:340px;height:340px;right:0}.bottle{left:20%;top:42px;transform:scale(.85) rotate(-13deg)}.bag{right:12%;transform:scale(.88) rotate(8deg)}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2):after{display:none}.section-head{align-items:start;flex-direction:column}.demo-grid{grid-template-columns:1fr}.ticker-inner span:nth-child(3){display:none}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,1120px)}.nav{height:65px}.navlinks{display:none}.hero{padding-top:43px}.hero-copy{font-size:15px}.visual{min-height:320px}.orb{width:240px;height:240px;right:3%;top:30px}.orbit{width:295px;height:295px;right:-5%;top:5px}.bottle{left:11%;top:34px;transform:scale(.75) rotate(-13deg)}.bag{right:5%;bottom:25px;transform:scale(.76) rotate(8deg)}.float-card{font-size:10px}.card-one{left:0}.card-two{bottom:22px;left:0}.steps{gap:8px}.step{padding:16px;min-height:165px}.step h3{font-size:15px}.ticker-inner{flex-wrap:wrap}.input-row{grid-template-columns:1fr}.panel{padding:20px}.footer{align-items:start;gap:8px;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <header class="wrap nav">
+    <a class="brand" href="#top" aria-label="Bottle2Thread home"><span class="brand-mark">↻</span>Bottle2Thread</a>
+    <nav class="navlinks" aria-label="Main navigation"><a href="#journey">How it works</a><a href="#demo">Demo tracker</a><a href="#product">Product idea</a></nav>
+    <a class="nav-cta" href="#demo">Explore the pilot ↗</a>
+  </header>
+  <main id="top">
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow">A circular product concept</div>
+        <h1>Waste can have a <em>next chapter.</em></h1>
+        <p class="hero-copy">Bottle2Thread connects used PET bottle collection with recycling partners and local makers to explore useful fabric products, starting with a simple pilot.</p>
+        <div class="actions"><a class="btn btn-primary" href="#demo">Try the collection demo <span>↘</span></a><a class="btn btn-light" href="#journey">See the journey</a></div>
+        <p class="hero-note">Concept-stage prototype · recycled content and impact figures are pending verification</p>
+      </div>
+      <div class="visual" aria-label="Illustration of a bottle becoming a tote bag">
+        <div class="orbit"></div><div class="orb"></div>
+        <div class="float-card card-one"><span class="dot"></span>Collected PET <small>Start with a local drive</small></div>
+        <div class="bottle"><div class="bottle-cap"></div><div class="bottle-body"></div></div>
+        <div class="bag"><div class="stitch"></div></div>
+        <div class="float-card card-two">A useful second life <small>Product concept · not a sales claim</small></div>
+      </div>
+    </section>
+    <div class="ticker"><div class="wrap ticker-inner"><strong>Collect thoughtfully. Make transparently.</strong><span>Collection → sorting → recycling → fabric → product</span><span class="ticker-mark">✳</span></div></div>
+    <section class="wrap" id="journey">
+      <div class="section-head"><div><div class="kicker">The journey</div><h2>From bottle to everyday carry.</h2></div><p>We plan to work with existing recycling and stitching partners. The first pilot tests the path before making any large-scale claims.</p></div>
+      <div class="steps">
+        <article class="step"><span class="step-num">01</span><h3>Collect</h3><p>Invite a school, campus, or event to gather used PET bottles.</p></article>
+        <article class="step"><span class="step-num">02</span><h3>Sort</h3><p>Separate suitable material and record what the collection partner accepts.</p></article>
+        <article class="step"><span class="step-num">03</span><h3>Recycle</h3><p>Work with a recycling partner to source documented recycled fabric.</p></article>
+        <article class="step"><span class="step-num">04</span><h3>Make</h3><p>Ask a local stitching unit to create a small batch of useful products.</p></article>
+      </div>
+    </section>
+    <section class="demo-section" id="demo">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Interactive pilot mock-up</div><h2>Log a collection batch.</h2></div><p>This demo records a collection entry in your browser session. It does not claim that bottles became fabric or calculate environmental impact.</p></div>
+        <div class="demo-grid">
+          <div class="panel">
+            <h3>Collection tracker</h3><p class="panel-intro">Add a sample entry to see the batch record update.</p>
+            <form id="batch-form">
+              <div class="input-row">
+                <div class="field"><label class="label" for="site">Collection location</label><input id="site" name="site" type="text" maxlength="40" placeholder="e.g. Campus event" required></div>
+                <div class="field"><label class="label" for="count">PET bottles collected</label><input id="count" name="count" type="number" min="1" max="100000" step="1" placeholder="e.g. 120" required></div>
+              </div>
+              <button class="btn btn-primary full" type="submit">Add collection entry <span>＋</span></button>
+            </form>
+            <div class="tracker-status" id="tracker-status" aria-live="polite"><strong>No collection entries yet.</strong> Add a sample batch above.</div>
+            <div class="batch-list" id="batch-list" aria-live="polite"></div>
+          </div>
+          <div class="panel" id="product">
+            <h3>Product concept</h3><p class="panel-intro">An everyday tote is one possible first product for a small pilot.</p>
+            <div class="product-card"><div class="product-top"><span class="pill">Concept sample</span><span class="pill">B2T / 01</span></div><div class="bag-mini" aria-hidden="true"></div><div class="product-details"><div><h4>Everyday tote</h4><p>Recycled-fabric source to be confirmed</p></div><span class="status-tag">VERIFY FIRST</span></div></div>
+            <div class="proof-note"><strong>Traceability card idea:</strong> a future QR card could show a batch ID, collection source, recycler documentation, and verified fabric composition. This prototype does not contain supplier or impact data yet.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><strong>Bottle2Thread</strong><span>Hackathon concept · Built to make the pilot journey visible.</span><a href="#top">Back to top ↑</a></footer>
+  <div class="toast" id="toast" role="status">Collection entry added</div>
+  <script>
+    (function(){
+      var form=document.getElementById('batch-form');
+      var status=document.getElementById('tracker-status');
+      var list=document.getElementById('batch-list');
+      var toast=document.getElementById('toast');
+      var total=0;
+      var entry=0;
+      form.addEventListener('submit',function(event){
+        event.preventDefault();
+        var site=document.getElementById('site').value.trim();
+        var count=Number(document.getElementById('count').value);
+        if(!site||!Number.isInteger(count)||count<1){return;}
+        entry+=1; total+=count;
+        var row=document.createElement('div');
+        row.className='batch-row';
+        var label=document.createElement('strong');
+        label.textContent='Batch '+String(entry).padStart(2,'0')+' · '+site;
+        var amount=document.createElement('span');
+        amount.textContent=count.toLocaleString()+' bottles';
+        row.appendChild(label); row.appendChild(amount); list.prepend(row);
+        status.innerHTML='<strong>'+total.toLocaleString()+' bottles logged.</strong> Collection recorded for this demo only. Recycling acceptance and fabric output are not verified.';
+        form.reset();
+        toast.classList.add('show');
+        window.setTimeout(function(){toast.classList.remove('show');},1800);
+      });
+    })();
+  </script>
+</body>
+</html>
